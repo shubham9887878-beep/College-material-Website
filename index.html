@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Syllabus & PYQ Portal</title>
+
+    
+<style>
+    /* Global Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f7fc;
+        color: #222;
+        line-height: 1.6;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+        background: #173b70;
+        color: white;
+        text-align: center;
+        padding: 35px 15px;
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: clamp(22px, 4vw, 30px);
+        margin-bottom: 8px;
+        overflow-wrap: break-word;
+    }
+
+    header p {
+        color: #dce7f7;
+        font-size: 15px;
+    }
+
+    /* Navigation */
+    nav {
+        background: white;
+        padding: 10px;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 8px #00000015;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+        width: 100%;
+    }
+
+    nav a {
+        display: inline-block;
+        text-decoration: none;
+        color: #173b70;
+        font-weight: bold;
+        margin: 2px;
+        padding: 7px 12px;
+        border-radius: 5px;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+
+    nav a:hover {
+        background: #173b70;
+        color: white;
+    }
+
+    /* Main Container */
+    .container {
+        width: 100%;
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+
+    /* Semester Sections */
+    .semester {
+        background: white;
+        margin-bottom: 30px;
+        padding: 22px;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px #0000000d;
+        scroll-margin-top: 100px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .semester h2 {
+        color: #173b70;
+        border-left: 5px solid #2584d8;
+        padding-left: 12px;
+        margin-bottom: 20px;
+        font-size: clamp(18px, 3vw, 24px);
+        overflow-wrap: break-word;
+    }
+
+    /* Table */
+    .table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 550px;
+    }
+
+    th {
+        background: #173b70;
+        color: white;
+        padding: 14px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    td {
+        padding: 13px;
+        border-bottom: 1px solid #ddd;
+        overflow-wrap: break-word;
+    }
+
+    tr:hover td {
+        background: #f0f6ff;
+    }
+
+    /* Paper Column */
+    .paper {
+        font-weight: bold;
+        color: #173b70;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-block;
+        text-decoration: none;
+        color: white;
+        padding: 7px 13px;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: bold;
+        transition: 0.3s;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .syllabus-btn {
+        background: #2584d8;
+    }
+
+    .pyq-btn {
+        background: #159b68;
+    }
+
+    .btn:hover {
+        opacity: 0.8;
+        transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+        background: #173b70;
+        color: white;
+        text-align: center;
+        padding: 20px 15px;
+        margin-top: 40px;
+        width: 100%;
+    }
+
+    /* Tablet */
+    @media screen and (max-width: 768px) {
+
+        .container {
+            margin: 20px auto;
+            padding: 0 12px;
+        }
+
+        .semester {
+            padding: 16px;
+        }
+
+        nav {
+            padding: 8px 5px;
+        }
+
+        nav a {
+            font-size: 13px;
+            padding: 6px 9px;
+        }
+    }
+
+    /* Mobile */
+    @media screen and (max-width: 600px) {
+
+        header {
+            padding: 25px 12px;
+        }
+
+        header h1 {
+            font-size: 23px;
+        }
+
+        header p {
+            font-size: 13px;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            gap: 3px;
+        }
+
+        nav a {
+            margin: 1px;
+            font-size: 11px;
+            padding: 6px 8px;
+        }
+
+        .container {
+            margin: 15px auto;
+            padding: 0 10px;
+        }
+
+        .semester {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .semester h2 {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            min-width: 550px;
+        }
+
+        th, td {
+            padding: 10px;
+            font-size: 13px;
+        }
+
+        .btn {
+            font-size: 12px;
+            padding: 7px 9px;
+        }
+
+        footer {
+            padding: 15px 10px;
+            font-size: 13px;
+        }
+    }
+
+    /* Very Small Phones */
+    @media screen and (max-width: 360px) {
+
+        header h1 {
+            font-size: 20px;
+        }
+
+        nav a {
+            font-size: 10px;
+            padding: 5px 6px;
+        }
+
+        .semester {
+            padding: 10px;
+        }
+
+        .semester h2 {
+            font-size: 17px;
+        }
+    }
+
+    /* Fix button overlapping */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px 3px;
+    min-height: 34px;
+    line-height: 1.4;
+    vertical-align: middle;
+}
+
+/* Fix table cell alignment */
+td {
+    vertical-align: middle;
+    line-height: 1.8;
+}
+
+/* Give button columns enough space */
+td:last-child {
+    min-width: 130px;
+}
+
+/* Prevent button collisions on mobile */
+@media (max-width: 600px) {
+
+    td {
+        padding: 12px 8px;
+        line-height: 1.8;
+    }
+
+    .btn {
+        display: inline-flex;
+        margin: 5px 2px;
+        padding: 8px 10px;
+        min-height: 36px;
+        white-space: normal;
+        line-height: 1.4;
+    }
+
+    tr {
+        height: auto;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Syllabus & PYQ Portal</h1>
+        <p>Your Complete Semester Study Resources</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#sem1">Sem 1</a>
+        <a href="#sem2">Sem 2</a>
+        <a href="#sem3">Sem 3</a>
+        <a href="#sem4">Sem 4</a>
+        <a href="#sem5">Sem 5</a>
+        <a href="#sem6">Sem 6</a>
+    </nav>
+
+
+    <div class="container">
+
+
+        <!-- SEMESTER 1 -->
+        <section class="semester" id="sem1">
+
+            <h2>Semester 1</h2>
+
+            <div class="table-wrapper">
+            <table>
+
+                <tr>
+                    <th>Paper</th>
+                    <th>Subject</th>
+                    <th>Syllabus</th>
+                    <th>PYQs</th>
+                </tr>
+
+                <tr>
+                    <td class="paper">MJC</td>
+                    <td>Economics</td>
+                    <td><a href="https://drive.google.com/file/d/1q1w6-mArwpG7gepvj8F9CigKS8-nVgmA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="https://drive.google.com/file/d/19hp2SUxet6srn4E_x5jPUaNvcUtnup1k/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a> 
+                        <a href="https://drive.google.com/file/d/1sRfHIzvNQfn6s7XhglOHjZ9qIFLlB6WA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a>
+                        <a href="https://drive.google.com/file/d/1OByLRVpQpDM2P27my_ZdmtVni73O9ms2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MIC</td>
+                    <td>Political Science</td>
+                    <td><a href="https://drive.google.com/file/d/110jvCXapPogyh18xVUN1spLvweEdh0Ea/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="https://drive.google.com/file/d/1gpADeYUoZI8tBZQsZMHLqKP5Np68glxq/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a>
+                        <a href="https://drive.google.com/file/d/1xaVCs1YM8Fk_zy8pi4ePBav0Wl3TK2xr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MDC</td>
+                    <td>SOCIAL VALUE AND ETHICS</td>
+                    <td><a href="https://drive.google.com/file/d/1PxbnXL0-b4QHLdVMiTAWUI5Zk1cxPGEK/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td>
+                        <a href="https://drive.google.com/file/d/1lttwbmO5tRyNeunfWCzfNYAONVTKkT1L/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a>
+                        <a href="https://drive.google.com/file/d/1wj1GJ87OnzV7YesyRv9iq2B9Hx74s48T/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a>
+                        <a href="https://drive.google.com/file/d/1oCj6hNpRhTnJLAcp5IthYWMAzr2jD_Gm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a>
+                        <a href="https://drive.google.com/file/d/1H92ZWCgj5pU02wAXMxOuoJVs2VNSeu27/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="paper">AEC/MIL</td>
+                    <td>English Communication</td>
+                    <td><a href="https://drive.google.com/file/d/1kq-kc-k6QcA7qgWh19S4nP23LRxrN1Y2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="https://drive.google.com/file/d/1SxRvu-FFJvUShd60qHMi0fqg5NNyxwTk/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">SEC</td>
+                    <td>Communication In Everyday Life</td>
+                    <td><a href="https://drive.google.com/file/d/1MTAXqM15-IHfjVDXr5Z1IiUYZUzvSbVN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="https://drive.google.com/file/d/1Mp5uXqrARo0P6XCbjyTslcubX6ix5Rxx/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a>
+                        <a href="https://drive.google.com/file/d/1h8uQ0TrKq2ojLgU2s0UQ-MIRdst9q8kE/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="paper">VAC</td>
+                    <td>Holistic Development Of Personality</td>
+                    <td><a href="https://drive.google.com/file/d/1b226PIWcD74VT-GwpcxCZxHgLCQ3RwaB/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="https://drive.google.com/file/d/10Z7_uFaqps5uWyyQx6dCtCLYnbSH4H1v/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+            </table>
+            </div>
+        </section>
+
+
+
+        <!-- SEMESTER 2 -->
+        <section class="semester" id="sem2">
+
+            <h2>Semester 2</h2>
+
+            <div class="table-wrapper">
+            <table>
+
+                <tr>
+                    <th>Paper</th>
+                    <th>Subject</th>
+                    <th>Syllabus</th>
+                    <th>PYQs</th>
+                </tr>
+
+                <tr>
+                    <td class="paper">MJC</td>
+                    <td>Economics</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MIC</td>
+                    <td>Political Science</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MDC</td>
+                    <td>Subject Name 3</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">AEC/MIL</td>
+                    <td>Subject Name 4</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">SEC</td>
+                    <td>Subject Name 5</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">VAC</td>
+                    <td>Subject Name 6</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+            </table>
+            </div>
+        </section>
+
+
+
+        <!-- SEMESTER 3 -->
+        <section class="semester" id="sem3">
+
+            <h2>Semester 3</h2>
+
+            <div class="table-wrapper">
+            <table>
+
+                <tr>
+                    <th>Paper</th>
+                    <th>Subject</th>
+                    <th>Syllabus</th>
+                    <th>PYQs</th>
+                </tr>
+
+                <tr>
+                    <td class="paper">MJC</td>
+                    <td>Economics</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MJC</td>
+                    <td>Economics</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MIC</td>
+                    <td>Political Science</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MDC</td>
+                    <td>Subject Name 4</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">AEC/MIL</td>
+                    <td>Subject Name 5</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">SEC</td>
+                    <td>Subject Name 6</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+            </table>
+            </div>
+        </section>
+
+
+
+        <!-- SEMESTER 4 -->
+        <section class="semester" id="sem4">
+
+            <h2>Semester 4</h2>
+
+            <div class="table-wrapper">
+            <table>
+
+                <tr>
+                    <th>Paper</th>
+                    <th>Subject</th>
+                    <th>Syllabus</th>
+                    <th>PYQs</th>
+                </tr>
+
+                <tr>
+                    <td class="paper">MJC</td>
+                    <td>Economics</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MJC</td>
+                    <td>Economics</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MJC</td>
+                    <td>Economics</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MIC</td>
+                    <td>Political Science</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">AEC/MIL</td>
+                    <td>Subject Name 5</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+            </table>
+            </div>
+        </section>
+
+
+
+        <!-- SEMESTER 5 -->
+        <section class="semester" id="sem5">
+
+            <h2>Semester 5</h2>
+
+            <div class="table-wrapper">
+            <table>
+
+                <tr>
+                    <th>Paper</th>
+                    <th>Subject</th>
+                    <th>Syllabus</th>
+                    <th>PYQs</th>
+                </tr>
+
+                <tr>
+                    <td class="paper">MJC</td>
+                    <td>Economics</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MJC</td>
+                    <td>Economics</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MIC</td>
+                    <td>Political Science</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MIC</td>
+                    <td>Political Science</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+            </table>
+            </div>
+        </section>
+
+
+
+        <!-- SEMESTER 6 -->
+        <section class="semester" id="sem6">
+
+            <h2>Semester 6</h2>
+
+            <div class="table-wrapper">
+            <table>
+
+                <tr>
+                    <th>Paper</th>
+                    <th>Subject</th>
+                    <th>Syllabus</th>
+                    <th>PYQs</th>
+                </tr>
+
+                <tr>
+                    <td class="paper">MJC</td>
+                    <td>Economics</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MJC</td>
+                    <td>Economics</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MJC</td>
+                    <td>Economics</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MIC</td>
+                    <td>Political Science</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+                <tr>
+                    <td class="paper">MIC</td>
+                    <td>Political Science</td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn syllabus-btn">View PDF</a></td>
+                    <td><a href="#" target="_blank" rel="noopener noreferrer" class="btn pyq-btn">View PYQ</a></td>
+                </tr>
+
+            </table>
+            </div>
+        </section>
+
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Syllabus & PYQ Portal | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
